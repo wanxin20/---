@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吃什么 - 今天吃什么选择器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="gradient-background">
+    <!-- 登录页面 -->
+    <div id="login-page" class="page">
+        <div class="container">
+            <h1>登录</h1>
+            <form id="login-form">
+                <div class="form-group">
+                    <input type="text" id="login-username" placeholder="用户名" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="login-password" placeholder="密码" required>
+                </div>
+                <button type="button" id="login-btn">登录</button>
+                <p>还没有账号？<a href="#" id="show-register">立即注册</a></p>
+                <div id="login-message" class="message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 注册页面 -->
+    <div id="register-page" class="page" style="display: none;">
+        <div class="container">
+            <h1>注册</h1>
+            <form id="register-form">
+                <div class="form-group">
+                    <input type="text" id="register-username" placeholder="用户名" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="register-password" placeholder="密码" required>
+                </div>
+                <button type="button" id="register-btn">注册</button>
+                <p>已有账号？<a href="#" id="show-login">立即登录</a></p>
+                <div id="register-message" class="message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 主应用页面 -->
+    <div id="main-app" class="page" style="display: none;">
+        <div class="container" style="position: relative;">
+            <!-- 添加退出登录按钮 -->
+            <button id="logout-btn" class="logout-btn">退出登录</button>
+            
+            <!-- 导航菜单 -->
+            <div class="nav-menu">
+                <button id="wheel-tab" class="nav-btn active">转盘选择</button>
+                <button id="friends-tab" class="nav-btn">好友动态</button>
+            </div>
+            
+            <!-- 转盘页面 -->
+            <div id="wheel-page" class="tab-content">
+                <h1>今天吃什么？</h1>
+                
+                <!-- 模式选择 -->
+                <div class="mode-selection">
+                    <h2>选择模式</h2>
+                    <div class="mode-buttons">
+                        <button id="system-mode" class="mode-btn active">系统模式</button>
+                        <button id="custom-mode" class="mode-btn">自定义模式</button>
+                    </div>
+                </div>
+                
+                <div class="wheel-container">
+                    <canvas id="wheel" width="400" height="400"></canvas>
+                    <div class="pointer"></div>
+                </div>
+                <button id="spin-btn">开始选择</button>
+                
+                <div class="add-food">
+                    <button id="edit-foods-btn">编辑食物列表</button>
+                </div>
+            </div>
+            
+            <!-- 好友动态页面 -->
+            <div id="friends-page" class="tab-content" style="display: none;">
+                <h1>好友动态</h1>
+                
+                <div class="friends-content">
+                    <!-- 时间筛选 -->
+                    <div class="time-filter">
+                        <button id="filter-1day" class="filter-btn">1天</button>
+                        <button id="filter-3days" class="filter-btn">3天</button>
+                        <button id="filter-7days" class="filter-btn active">7天</button>
+                    </div>
+                    
+                    <!-- 好友列表 -->
+                    <div class="friends-section">
+                        <h3>我的好友</h3>
+                        <div id="friends-list" class="friends-list">
+                            <div class="loading">加载中...</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 饮食动态 -->
+                    <div class="eating-records-section">
+                        <h3>最近动态</h3>
+                        <div id="eating-records" class="eating-records">
+                            <div class="loading">加载中...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 食物列表编辑对话框 -->
+    <div id="food-edit-dialog" class="dialog" style="display: none;">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h3>编辑食物列表</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <div class="dialog-body">
+                <div class="add-food-form">
+                    <input type="text" id="food-input" placeholder="添加新食物">
+                    <button id="add-btn">添加</button>
+                </div>
+                <ul id="edit-food-items" class="edit-food-list"></ul>
+            </div>
+            <div class="dialog-footer">
+                <button id="save-foods-btn">保存</button>
+                <button id="cancel-edit-btn">取消</button>
+            </div>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
